@@ -110,69 +110,22 @@ $layananList = [
 </head>
 <body class="bg-[#F4F9FD] font-sans text-slate-800 antialiased min-h-screen">
 
-    <!-- Container Utama Desktop Layout -->
-    <div class="min-h-screen flex">
+    <!-- Container Utama Responsif -->
+    <div class="min-h-screen flex flex-col lg:flex-row">
 
-        <!-- SIDEBAR KIRI -->
-        <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between p-6 sticky top-0 h-screen">
-            <div>
-                <!-- Logo -->
-                <div class="w-full mb-10">
-                    <a href="index.php">
-                        <img src="Foto/Logo.png" alt="Logo CleanZone" class="w-full h-auto object-contain">
-                    </a>
-                </div>
-
-                <!-- Menu Navigasi Sidebar -->
-                <nav class="space-y-2">
-                    <a href="index.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                        Beranda
-                    </a>
-                    <a href="PesanLaundry.php" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-50 text-brandBlue font-semibold text-sm">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Pesan Laundry
-                    </a>
-                    <a href="PesananSaya.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
-                        Pesanan Saya
-                    </a>
-                    <a href="Aktivitas.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Aktivitas
-                    </a>
-                    <a href="Profil.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                        Profil
-                    </a>
-                </nav>
-            </div>
-
-            <!-- User Profile Box di Sidebar Bawah -->
-            <div class="pt-6 border-t border-slate-100">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="sidebar-avatar w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600">
-                        U
-                    </div>
-                    <div>
-                        <p class="sidebar-user-name text-xs font-bold text-slate-700">USER</p>
-                        <p class="text-[11px] text-slate-400">Mahasiswa Aktif</p>
-                    </div>
-                </div>
-                <a href="index.php" class="w-full py-2 bg-sky-50 hover:bg-sky-100 text-brandBlue text-xs font-semibold rounded-lg transition block text-center">
-                    Keluar
-                </a>
-            </div>
-        </aside>
+        <?php
+        $activePage = 'pesan';
+        include __DIR__ . '/partials/navigation.php';
+        ?>
 
         <!-- KONTEN UTAMA & SIDEBAR RINGKASAN -->
-        <main class="flex-1 p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-7xl mx-auto">
+        <main class="flex-1 w-full min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 max-w-7xl mx-auto">
 
             <!-- BAGIAN KIRI (KONTEN FORM & HERO BANNER) - 8 Kolom -->
-            <div class="lg:col-span-8 space-y-6">
+            <div class="lg:col-span-8 space-y-5 sm:space-y-6 min-w-0">
 
                 <!-- Judul Halaman -->
-                <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Pesan Laundry</h1>
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Pesan Laundry</h1>
 
                 <!-- Banner Utama Promo Cuci Kilat -->
                 <div class="w-full rounded-2xl overflow-hidden shadow-sm border border-slate-100">
@@ -241,12 +194,12 @@ $layananList = [
                         <!-- Stepper Berat -->
                         <div>
                             <label id="label-berat-title" class="block text-xs font-medium text-slate-500 mb-2">Berat</label>
-                            <div class="flex items-center gap-2">
-                                <button type="button" onclick="ubahBerat(-1)" class="w-9 h-9 rounded-xl bg-[#E1F3FE] hover:bg-sky-200 text-[#0284C7] font-bold text-lg flex items-center justify-center transition select-none">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" onclick="ubahBerat(-1)" class="w-9 h-9 rounded-xl bg-[#E1F3FE] hover:bg-sky-200 text-[#0284C7] font-bold text-lg flex items-center justify-center transition select-none shrink-0">
                                     -
                                 </button>
-                                <input type="number" id="input-berat" value="1" min="1" step="1" oninput="ubahBeratManual(this.value)" onblur="normalisasiBerat()" class="w-20 h-9 border border-slate-200 rounded-xl text-center font-bold text-slate-800 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400">
-                                <button type="button" onclick="ubahBerat(1)" class="w-9 h-9 rounded-xl bg-[#38BDF8] hover:bg-[#0284C7] text-white font-bold text-lg flex items-center justify-center transition shadow-sm select-none">
+                                <input type="number" id="input-berat" value="1" min="1" step="1" oninput="ubahBeratManual(this.value)" onblur="normalisasiBerat()" class="w-16 sm:w-20 h-9 border border-slate-200 rounded-xl text-center font-bold text-slate-800 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400">
+                                <button type="button" onclick="ubahBerat(1)" class="w-9 h-9 rounded-xl bg-[#38BDF8] hover:bg-[#0284C7] text-white font-bold text-lg flex items-center justify-center transition shadow-sm select-none shrink-0">
                                     +
                                 </button>
                                 <select id="select-satuan-berat" onchange="ubahSatuanBerat(this.value)" class="border border-slate-200 rounded-lg px-2 py-2 text-xs text-slate-700 bg-white focus:outline-none focus:border-sky-400 cursor-pointer">
@@ -293,8 +246,8 @@ $layananList = [
             </div>
 
             <!-- BAGIAN KANAN (RINGKASAN PESANAN) - 4 Kolom -->
-            <div class="lg:col-span-4">
-                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm space-y-5 sticky top-8">
+            <div class="lg:col-span-4 min-w-0">
+                <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm space-y-5 lg:sticky lg:top-8">
                     
                     <h2 class="font-bold text-slate-800 text-lg">Ringkasan Pesanan</h2>
 
@@ -389,7 +342,7 @@ $layananList = [
 
     <!-- Modal Konfirmasi Pesanan Berhasil -->
     <div id="modal-pesanan" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
-        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center animate-in fade-in zoom-in-95 duration-200">
+        <div class="bg-white rounded-3xl p-5 sm:p-8 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl text-center animate-in fade-in zoom-in-95 duration-200">
             <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
                 ✓
             </div>

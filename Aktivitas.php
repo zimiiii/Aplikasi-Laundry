@@ -132,70 +132,22 @@ $aktivitasList = [
 </head>
 <body class="bg-slate-50 font-sans text-slate-800 antialiased min-h-screen">
 
-    <!-- Container Utama Desktop (Layout Grid) -->
-    <div class="min-h-screen flex">
+    <!-- Container Utama Responsif -->
+    <div class="min-h-screen flex flex-col lg:flex-row">
 
-        <!-- SIDEBAR KIRI (Identik dengan index.php) -->
-        <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between p-6 sticky top-0 h-screen shrink-0">
-            <div>
-                <!-- Logo -->
-                <div class="w-full mb-10">
-                    <a href="index.php">
-                        <img src="Foto/Logo.png" alt="Logo CleanZone" class="w-full h-auto object-contain">
-                    </a>
-                </div>
-
-                <!-- Menu Navigasi Sidebar -->
-                <nav class="space-y-2">
-                    <a href="index.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                        Beranda
-                    </a>
-                    <a href="PesanLaundry.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Pesan Laundry
-                    </a>
-                    <a href="PesananSaya.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
-                        Pesanan Saya
-                    </a>
-                    <!-- Aktivitas Aktif -->
-                    <a href="Aktivitas.php" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-50 text-brandBlue font-semibold text-sm">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Aktivitas
-                    </a>
-                    <a href="Profil.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                        Profil
-                    </a>
-                </nav>
-            </div>
-
-            <!-- User Profile Box di Sidebar Bawah -->
-            <div class="pt-6 border-t border-slate-100">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="sidebar-avatar w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600">
-                        U
-                    </div>
-                    <div>
-                        <p class="sidebar-user-name text-xs font-bold text-slate-700">USER</p>
-                        <p class="text-[11px] text-slate-400">Mahasiswa Aktif</p>
-                    </div>
-                </div>
-                <a href="index.php" class="w-full py-2 bg-sky-50 hover:bg-sky-100 text-brandBlue text-xs font-semibold rounded-lg transition block text-center">
-                    Keluar
-                </a>
-            </div>
-        </aside>
+        <?php
+        $activePage = 'aktivitas';
+        include __DIR__ . '/partials/navigation.php';
+        ?>
 
         <!-- KONTEN UTAMA & DETAIL PANEL KANAN -->
-        <main class="flex-1 p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-7xl mx-auto">
+        <main class="flex-1 w-full min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 max-w-7xl mx-auto">
 
             <!-- KOLOM KIRI (AKTIVITAS & INFORMASI) - 8 Kolom -->
-            <div class="lg:col-span-8 space-y-6">
+            <div class="lg:col-span-8 space-y-5 sm:space-y-6 min-w-0">
 
                 <!-- Header Judul Halaman -->
-                <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Aktivitas & Informasi</h1>
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Aktivitas & Informasi</h1>
 
                 <!-- Kategori / Filter Tabs (4 Kotak Tombol Sesuai Gambar) -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
@@ -274,8 +226,8 @@ $aktivitasList = [
             </div>
 
             <!-- KOLOM KANAN (DETAIL AKTIVITAS TERBARU) - 4 Kolom -->
-            <div class="lg:col-span-4">
-                <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm space-y-5 sticky top-8">
+            <div class="lg:col-span-4 min-w-0" id="panel-detail-aktivitas">
+                <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm space-y-5 lg:sticky lg:top-8">
                     
                     <h2 class="font-bold text-slate-900 text-lg">Detail Aktivitas Terbaru</h2>
 
@@ -400,6 +352,13 @@ $aktivitasList = [
                 document.getElementById('detail-subtotal').innerText = data.subtotal;
                 document.getElementById('detail-ongkir').innerText = data.ongkir;
                 document.getElementById('detail-total').innerText = data.total;
+            }
+
+            if (window.innerWidth < 1024) {
+                document.getElementById('panel-detail-aktivitas')?.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
             }
         }
 

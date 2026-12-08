@@ -119,93 +119,49 @@ $daftarLayanan = [
 </head>
 <body class="bg-slate-50 font-sans text-slate-800 antialiased">
 
-    <!-- Container Utama Desktop (Layout Grid) -->
-    <div class="min-h-screen flex">
+    <!-- Container Utama Responsif (Mobile Column, Desktop Row) -->
+    <div class="min-h-screen flex flex-col lg:flex-row">
 
-        <!-- SIDEBAR KIRI -->
-        <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between p-6 sticky top-0 h-screen">
-            <div>
-                <!-- Logo -->
-                <div class="w-full mb-10">
-                    <img src="Foto/Logo.png" alt="Logo CleanZone" class="w-full h-auto object-contain">
-                </div>
-
-                <!-- Menu Navigasi Sidebar -->
-                <nav class="space-y-2">
-                    <a href="index.php" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-50 text-brandBlue font-semibold text-sm">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                        Beranda
-                    </a>
-                    <a href="PesanLaundry.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Pesan Laundry
-                    </a>
-                    <a href="PesananSaya.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
-                        Pesanan Saya
-                    </a>
-                    <a href="Aktivitas.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Aktivitas
-                    </a>
-                    <a href="Profil.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                        Profil
-                    </a>
-                </nav>
-            </div>
-
-            <!-- User Profile Box di Sidebar Bawah -->
-            <div class="pt-6 border-t border-slate-100">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="sidebar-avatar w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600">
-                        U
-                    </div>
-                    <div>
-                        <p class="sidebar-user-name text-xs font-bold text-slate-700">USER</p>
-                        <p class="text-[11px] text-slate-400">Mahasiswa Aktif</p>
-                    </div>
-                </div>
-                <button type="button" onclick="keluarAplikasi()" class="w-full py-2 bg-sky-50 hover:bg-sky-100 text-brandBlue text-xs font-semibold rounded-lg transition">
-                    Keluar
-                </button>
-            </div>
-        </aside>
+        <?php
+        $activePage = 'beranda';
+        $useLogoutButton = true;
+        include __DIR__ . '/partials/navigation.php';
+        ?>
 
         <!-- KONTEN UTAMA TENGAH & KANAN -->
-        <main class="flex-1 p-8 grid grid-cols-1 xl:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <main class="flex-1 w-full min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 grid grid-cols-1 xl:grid-cols-3 gap-6 lg:gap-8 max-w-7xl mx-auto">
 
             <!-- KONTEN UTAMA (2 Kolom di Kiri untuk Layar Besar) -->
-            <div class="xl:col-span-2 space-y-6">
+            <div class="xl:col-span-2 space-y-5 sm:space-y-6 min-w-0">
 
                 <!-- Header Sapaan & Lokasi Jemput -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-100 shadow-sm">
                     <div>
-                        <h2 class="text-2xl font-bold text-slate-900">Halo, <?php echo $namaUser; ?>! 👋</h2>
-                        <p class="text-sm text-slate-500 mt-1">Mau laundry apa hari ini? Pakaian bersih wangi siap jemput di kosan.</p>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Halo, <?php echo $namaUser; ?>! 👋</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Mau laundry apa hari ini? Pakaian bersih wangi siap jemput di kosan.</p>
                     </div>
-                    <div class="bg-emerald-50 border border-emerald-100 px-4 py-2.5 rounded-xl flex items-center gap-2 self-start md:self-auto">
-                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <div>
+                    <div class="bg-emerald-50 border border-emerald-100 px-3.5 sm:px-4 py-2.5 rounded-xl flex items-center gap-2.5 self-start md:self-auto max-w-full">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                        <div class="min-w-0">
                             <p class="text-[10px] uppercase font-bold text-emerald-600 tracking-wider">Lokasi Jemput</p>
-                            <p class="text-xs font-medium text-slate-700"><?php echo $lokasiJemput; ?></p>
+                            <p class="text-xs font-medium text-slate-700 break-words"><?php echo $lokasiJemput; ?></p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Banner Promo Utama -->
-                <img src="Foto/Cuci.png" alt="Promo layanan cuci kilat" class="w-full h-90 rounded-3xl shadow-lg shadow-sky-100">
+                <img src="Foto/Cuci.png" alt="Promo layanan cuci kilat" class="w-full h-auto max-h-96 object-cover rounded-2xl sm:rounded-3xl shadow-lg shadow-sky-100">
 
                 <!-- Pilihan Layanan Favorit -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
-                    <div class="flex items-center justify-between mb-4">
-                        <h4 class="font-bold text-slate-800 text-lg">Pilih Layanan Favorit</h4>
+                <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h4 class="font-bold text-slate-800 text-base sm:text-lg">Pilih Layanan Favorit</h4>
                         <a href="PesanLaundry.php" class="text-xs font-semibold text-brandBlue hover:underline">Lihat Semua Tarif →</a>
                     </div>
-                    <p class="text-xs text-slate-400 mb-5">Pilihan paket fleksibel sesuai jadwal kuliah kamu</p>
+                    <p class="text-xs text-slate-400 mb-4 sm:mb-5">Pilihan paket fleksibel sesuai jadwal kuliah kamu</p>
                     
                     <!-- Grid 4 Kolom Layanan (Looping PHP) -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
                         <?php foreach($daftarLayanan as $layanan): ?>
                         <div onclick="pilihLayananBeranda('<?php echo $layanan['id']; ?>')" class="group relative p-4 rounded-2xl border transition-all duration-300 text-center flex flex-col justify-between cursor-pointer hover:-translate-y-1 hover:shadow-lg <?php echo $layanan['active'] ? 'border-brandBlue bg-gradient-to-b from-sky-50/80 to-white shadow-md ring-2 ring-brandBlue/20' : 'border-slate-100 hover:border-slate-300 bg-white shadow-sm'; ?>">
                             <?php if($layanan['active']): ?>
@@ -335,7 +291,7 @@ $daftarLayanan = [
                         <span class="text-xs text-slate-400">Bulan Ini</span>
                     </div>
 
-                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <p class="text-xs font-medium text-slate-600">Ada kendala pakaian?</p>
                         </div>

@@ -39,82 +39,36 @@ $statistik = [
 </head>
 <body class="bg-slate-50 font-sans text-slate-800 antialiased min-h-screen">
 
-    <!-- Container Utama Desktop (Layout Grid) -->
-    <div class="min-h-screen flex">
+    <!-- Container Utama Responsif -->
+    <div class="min-h-screen flex flex-col lg:flex-row">
 
-        <!-- SIDEBAR KIRI (Identik dengan index.php) -->
-        <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between p-6 sticky top-0 h-screen shrink-0">
-            <div>
-                <!-- Logo CleanZone -->
-                <div class="w-full mb-10">
-                    <a href="index.php">
-                        <img src="Foto/Logo.png" alt="Logo CleanZone" class="w-full h-auto object-contain">
-                    </a>
-                </div>
-
-                <!-- Menu Navigasi Sidebar -->
-                <nav class="space-y-2">
-                    <a href="index.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                        Beranda
-                    </a>
-                    <a href="PesanLaundry.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Pesan Laundry
-                    </a>
-                    <a href="PesananSaya.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
-                        Pesanan Saya
-                    </a>
-                    <a href="Aktivitas.php" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-slate-50 hover:text-brandBlue font-medium text-sm transition">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Aktivitas
-                    </a>
-                    <!-- Profil Aktif -->
-                    <a href="Profil.php" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-50 text-brandBlue font-semibold text-sm">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
-                        Profil
-                    </a>
-                </nav>
-            </div>
-
-            <!-- User Profile Box di Sidebar Bawah -->
-            <div class="pt-6 border-t border-slate-100">
-                <div class="flex items-center gap-3 mb-3">
-                    <div class="sidebar-avatar w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center font-bold text-slate-600">
-                        U
-                    </div>
-                    <div>
-                        <p class="sidebar-user-name text-xs font-bold text-slate-700"><?php echo $namaLengkap; ?></p>
-                        <p class="text-[11px] text-slate-400"><?php echo $role; ?></p>
-                    </div>
-                </div>
-                <a href="index.php" class="w-full py-2 bg-sky-50 hover:bg-sky-100 text-brandBlue text-xs font-semibold rounded-lg transition block text-center">
-                    Keluar
-                </a>
-            </div>
-        </aside>
+        <?php
+        $activePage = 'profil';
+        $sidebarUserName = $namaLengkap;
+        $sidebarRole = $role;
+        include __DIR__ . '/partials/navigation.php';
+        ?>
 
         <!-- KONTEN UTAMA & DETAIL PENGATURAN -->
-        <main class="flex-1 p-8 max-w-7xl mx-auto space-y-6">
+        <main class="flex-1 w-full min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 max-w-7xl mx-auto space-y-6">
 
             <!-- Judul Halaman (Sesuai Permintaan User) -->
-            <div class="flex items-center justify-between">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Profil</h1>
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Profil</h1>
                     <p class="text-xs text-slate-400 mt-1">Kelola data pribadi, informasi akun, dan preferensi layanan kamu.</p>
                 </div>
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-xs font-bold border border-emerald-100">
+                <span class="inline-flex self-start sm:self-auto items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-600 text-xs font-bold border border-emerald-100 shrink-0">
                     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     Akun Terverifikasi
                 </span>
             </div>
 
             <!-- Grid 2 Kolom (Form Data Pribadi & Keamanan/Statistik) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
                 <!-- KOLOM KIRI (KARTU EDIT DATA PRIBADI) - 7 Kolom -->
-                <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between">
+                <div class="lg:col-span-7 bg-white p-5 sm:p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between min-w-0">
                     
                     <!-- Avatar Pengguna dengan Tombol Kamera -->
                     <div class="flex flex-col items-center mb-6">
@@ -265,12 +219,12 @@ $statistik = [
                     </div>
 
                     <!-- Kartu: Statistik Penggunaan Sesuai Gambar -->
-                    <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm space-y-3">
+                    <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-100 shadow-sm space-y-3">
                         <h2 class="font-bold text-slate-900 text-sm mb-4">Statistik Penggunaan</h2>
 
-                        <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-between">
+                        <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
                                 <span class="text-xs font-semibold text-slate-700">Pesanan Selesai</span>
                             </div>
                             <span class="text-xs font-extrabold text-slate-900 bg-white px-3 py-1 rounded-lg border border-slate-200/60 shadow-2xs">
@@ -278,9 +232,9 @@ $statistik = [
                             </span>
                         </div>
 
-                        <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-between">
+                        <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>
+                                <span class="w-2 h-2 rounded-full bg-[#38BDF8] shrink-0"></span>
                                 <span class="text-xs font-semibold text-slate-700">Metode Pembayaran Favorit</span>
                             </div>
                             <span class="text-xs font-extrabold text-slate-900 bg-white px-3 py-1 rounded-lg border border-slate-200/60 shadow-2xs">
@@ -288,9 +242,9 @@ $statistik = [
                             </span>
                         </div>
 
-                        <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex items-center justify-between">
+                        <div class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100 flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+                                <span class="w-2 h-2 rounded-full bg-purple-500 shrink-0"></span>
                                 <span class="text-xs font-semibold text-slate-700">Total Pakaian Dicuci</span>
                             </div>
                             <span class="text-xs font-extrabold text-slate-900 bg-white px-3 py-1 rounded-lg border border-slate-200/60 shadow-2xs">
@@ -347,7 +301,7 @@ $statistik = [
             };
             const backdrop = document.createElement('div');
             backdrop.className = 'fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4';
-            backdrop.innerHTML = `<div class="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl"><div class="flex items-center justify-between mb-4"><h3 class="font-bold text-slate-900">${fitur}</h3><button id="tutup-pengaturan" class="text-slate-400 text-xl">&times;</button></div><div class="text-xs text-slate-600 space-y-2">${isi[fitur] || ''}</div><button id="simpan-pengaturan" class="mt-5 w-full py-3 rounded-xl bg-[#0284C7] text-white text-xs font-bold">Simpan</button></div>`;
+            backdrop.innerHTML = `<div class="bg-white rounded-3xl p-5 sm:p-6 max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl"><div class="flex items-center justify-between gap-3 mb-4"><h3 class="font-bold text-slate-900">${fitur}</h3><button id="tutup-pengaturan" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-slate-700 text-xl flex items-center justify-center shrink-0">&times;</button></div><div class="text-xs text-slate-600 space-y-2">${isi[fitur] || ''}</div><button id="simpan-pengaturan" class="mt-5 w-full py-3 rounded-xl bg-[#0284C7] text-white text-xs font-bold">Simpan</button></div>`;
             document.body.appendChild(backdrop);
             backdrop.querySelector('#tutup-pengaturan').onclick = () => backdrop.remove();
             backdrop.querySelector('#simpan-pengaturan').onclick = () => {
