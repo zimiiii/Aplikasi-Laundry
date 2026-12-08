@@ -29,7 +29,7 @@ $layananList = [
     [
         'id' => 'satuan',
         'nama' => 'Cuci Satuan',
-        'harga' => 15000,
+        'harga' => 10000,
         'unit' => '/ Pcs',
         'desc' => 'Jas, Bedcover, Sepatu',
         'gradient' => 'from-purple-500 to-indigo-600',
@@ -51,7 +51,7 @@ $layananList = [
         'nama' => 'Cuci Kilat',
         'harga' => 30000,
         'unit' => '/ Kg',
-        'desc' => 'Express 6 Jam Bersih',
+        'desc' => 'Layanan Express',
         'gradient' => 'from-amber-400 to-orange-500',
         'glow' => 'shadow-orange-500/25',
         'active' => false,
@@ -155,7 +155,7 @@ $layananList = [
                         U
                     </div>
                     <div>
-                        <p class="text-xs font-bold text-slate-700 uppercase">USER</p>
+                        <p class="sidebar-user-name text-xs font-bold text-slate-700">USER</p>
                         <p class="text-[11px] text-slate-400">Mahasiswa Aktif</p>
                     </div>
                 </div>
@@ -189,7 +189,7 @@ $layananList = [
                             <span class="text-[10px] text-slate-400 font-medium">Klik untuk memilih</span>
                         </div>
 
-                        <!-- Grid 4 Layanan (2x2) dengan Desain Logo Ikon Baru -->
+                        <!-- Pilihan layanan -->
                         <div class="grid grid-cols-2 gap-3" id="service-options">
                             <?php foreach($layananList as $item): ?>
                             <div onclick="selectService('<?php echo $item['id']; ?>', '<?php echo $item['nama']; ?>', <?php echo $item['harga']; ?>, '<?php echo $item['unit']; ?>')" 
@@ -220,7 +220,7 @@ $layananList = [
                         <div class="space-y-3.5">
                             <div>
                                 <label class="block text-xs font-medium text-slate-500 mb-1.5">Alamat Penjemputan</label>
-                                <input type="text" id="input-alamat" value="<?php echo $lokasiDefault; ?>" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-700 bg-white focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition">
+                                <input type="text" id="input-alamat" value="<?php echo $lokasiDefault; ?>" oninput="updateRingkasan()" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 text-xs text-slate-700 bg-white focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition">
                             </div>
 
                             <div>
@@ -238,17 +238,22 @@ $layananList = [
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
                         
-                        <!-- Stepper Berat (Kg) -->
+                        <!-- Stepper Berat -->
                         <div>
-                            <label class="block text-xs font-medium text-slate-500 mb-2">Berat (Kg)</label>
+                            <label id="label-berat-title" class="block text-xs font-medium text-slate-500 mb-2">Berat</label>
                             <div class="flex items-center gap-2">
                                 <button type="button" onclick="ubahBerat(-1)" class="w-9 h-9 rounded-xl bg-[#E1F3FE] hover:bg-sky-200 text-[#0284C7] font-bold text-lg flex items-center justify-center transition select-none">
                                     -
                                 </button>
-                                <span id="label-berat" class="font-bold text-slate-800 text-sm min-w-[50px] text-center">1 Kg</span>
+                                <input type="number" id="input-berat" value="1" min="1" step="1" oninput="ubahBeratManual(this.value)" onblur="normalisasiBerat()" class="w-20 h-9 border border-slate-200 rounded-xl text-center font-bold text-slate-800 text-sm focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400">
                                 <button type="button" onclick="ubahBerat(1)" class="w-9 h-9 rounded-xl bg-[#38BDF8] hover:bg-[#0284C7] text-white font-bold text-lg flex items-center justify-center transition shadow-sm select-none">
                                     +
                                 </button>
+                                <select id="select-satuan-berat" onchange="ubahSatuanBerat(this.value)" class="border border-slate-200 rounded-lg px-2 py-2 text-xs text-slate-700 bg-white focus:outline-none focus:border-sky-400 cursor-pointer">
+                                    <option value="kg" selected>Kg</option>
+                                    <option value="gram">Gram</option>
+                                    <option value="ons">Ons</option>
+                                </select>
                             </div>
                         </div>
 
@@ -257,9 +262,9 @@ $layananList = [
                             <label class="block text-xs font-medium text-slate-500 mb-2">Layanan</label>
                             <div class="relative">
                                 <select id="select-kecepatan" onchange="updateRingkasan()" class="w-full appearance-none border border-slate-200 rounded-xl px-4 py-2.5 text-xs text-slate-700 bg-white focus:outline-none focus:border-sky-400 cursor-pointer pr-8">
-                                    <option value="6jam" selected>Express 6 Jam</option>
-                                    <option value="12jam">Super Express 3 Jam</option>
-                                    <option value="24jam">Reguler 24 Jam</option>
+                                    <option value="6jam">Express 6 Jam</option>
+                                    <option value="3jam">Super Express 3 Jam</option>
+                                    <option value="24jam" selected>Reguler 24 Jam</option>
                                 </select>
                                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
@@ -301,8 +306,8 @@ $layananList = [
                                 <?php echo $layananList[1]['icon']; ?>
                             </div>
                             <div>
-                                <h3 id="summary-nama-layanan" class="font-bold text-slate-800 text-xs">Cuci Satuan Express 6 Jam</h3>
-                                <p id="summary-harga-satuan" class="text-[11px] text-slate-400 font-medium mt-0.5">Rp 15.000 / Pcs</p>
+                                <h3 id="summary-nama-layanan" class="font-bold text-slate-800 text-xs">Cuci Satuan Reguler 24 Jam</h3>
+                                <p id="summary-harga-satuan" class="text-[11px] text-slate-400 font-medium mt-0.5">Rp 10.000 / Pcs</p>
                             </div>
                         </div>
                     </div>
@@ -347,16 +352,17 @@ $layananList = [
                         <div class="space-y-2 text-xs">
                             <div class="flex justify-between text-slate-600">
                                 <span>Subtotal Layanan</span>
-                                <span id="label-subtotal" class="font-medium text-slate-800">Rp 30.000</span>
+                                <span id="label-subtotal" class="font-medium text-slate-800">Rp 10.000</span>
                             </div>
                             <div class="flex justify-between text-slate-600">
-                                <span>Biaya Pengantaran (Single)</span>
-                                <span class="font-medium text-slate-800">Rp 10.000</span>
+                                <span id="label-area-antar">Biaya Pengantaran (Luar Kampus)</span>
+                                <span id="label-biaya-antar" class="font-medium text-slate-800">Rp 10.000</span>
                             </div>
-                            <div class="flex justify-between text-slate-600">
-                                <span>Biaya Layanan</span>
-                                <span class="font-medium text-slate-800">Rp 2.000</span>
+                            <div class="flex justify-between text-emerald-700">
+                                <span>Diskon Reward (Rp 5.000)</span>
+                                <span id="label-diskon-reward" class="font-medium">- Rp 0</span>
                             </div>
+                            <p id="label-status-reward" class="text-[10px] text-slate-400">Progres Reward: 0/7 pesanan tersimpan</p>
                         </div>
 
                         <!-- Garis Pemisah & Total -->
@@ -364,7 +370,7 @@ $layananList = [
 
                         <div class="flex justify-between items-center">
                             <span class="font-bold text-slate-800 text-sm">Total</span>
-                            <span id="label-total" class="font-extrabold text-slate-900 text-base">Rp 42.000</span>
+                            <span id="label-total" class="font-extrabold text-slate-900 text-base">Rp 20.000</span>
                         </div>
                     </div>
 
@@ -391,9 +397,9 @@ $layananList = [
             <p class="text-xs text-slate-500 mb-6">Driver CleanZone akan segera menjemput pakaian kamu di lokasi yang telah ditentukan.</p>
             
             <div class="bg-slate-50 rounded-2xl p-4 text-left text-xs space-y-2 mb-6 border border-slate-100">
-                <div class="flex justify-between"><span class="text-slate-400">Layanan:</span> <span id="modal-layanan" class="font-bold text-slate-700">Cuci Kilat</span></div>
-                <div class="flex justify-between"><span class="text-slate-400">Total Berat:</span> <span id="modal-berat" class="font-bold text-slate-700">1 Kg</span></div>
-                <div class="flex justify-between"><span class="text-slate-400">Total Biaya:</span> <span id="modal-total" class="font-bold text-brandBlue">Rp 42.000</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Layanan:</span> <span id="modal-layanan" class="font-bold text-slate-700">Cuci Satuan Reguler 24 Jam</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Berat/Jumlah:</span> <span id="modal-berat" class="font-bold text-slate-700">1 Pcs</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">Total Biaya:</span> <span id="modal-total" class="font-bold text-brandBlue">Rp 20.000</span></div>
                 <div class="flex justify-between"><span class="text-slate-400">Pembayaran:</span> <span id="modal-metode" class="font-bold text-emerald-600">Bayar di Tempat (COD)</span></div>
             </div>
 
@@ -441,20 +447,145 @@ $layananList = [
             }
         };
 
-        let berat = 1;
-        let hargaSatuan = 15000;
+        let beratGram = 1000;
+        let jumlahPcs = 1;
+        let hargaDasar = 10000;
+        let hargaSatuan = 10000;
+        let idLayanan = 'satuan';
         let namaLayanan = "Cuci Satuan";
         let unitLayanan = "/ Pcs";
-        const biayaAntar = 10000;
-        const biayaLayanan = 2000;
+        let satuanBerat = "kg";
+        const biayaAntarKampus = 2000;
+        const biayaAntarLuarKampus = 10000;
+        let biayaAntar = biayaAntarLuarKampus;
         let metodeBayar = "cod";
         let diskonKupon = 0;
 
         function ubahBerat(delta) {
-            berat += delta;
-            if (berat < 1) berat = 1;
-            document.getElementById('label-berat').innerText = berat + ' Kg';
+            if (unitLayanan === '/ Pcs') {
+                jumlahPcs = Math.max(1, jumlahPcs + delta);
+            } else {
+                const kenaikanGram = satuanBerat === 'kg' ? 1000 : 100;
+                beratGram = Math.max(100, beratGram + (delta * kenaikanGram));
+            }
+            updateLabelBerat();
             updateRingkasan();
+        }
+
+        function ubahBeratManual(nilai) {
+            if (nilai === '') return;
+            const jumlah = Number(nilai);
+            if (!Number.isFinite(jumlah) || jumlah <= 0) return;
+
+            if (unitLayanan === '/ Pcs') {
+                jumlahPcs = Math.max(1, Math.round(jumlah));
+            } else {
+                const pengaliGram = satuanBerat === 'kg' ? 1000 : satuanBerat === 'ons' ? 100 : 1;
+                beratGram = Math.max(100, Math.round(jumlah * pengaliGram));
+            }
+            updateRingkasan();
+        }
+
+        function normalisasiBerat() {
+            updateLabelBerat();
+            updateRingkasan();
+        }
+
+        function ubahSatuanBerat(satuan) {
+            satuanBerat = idLayanan === 'kiloan' ? 'kg' : satuan;
+            updateLabelBerat();
+            updateRingkasan();
+        }
+
+        function updateLabelBerat() {
+            const inputBerat = document.getElementById('input-berat');
+            const judulBerat = document.getElementById('label-berat-title');
+            const selectSatuanBerat = document.getElementById('select-satuan-berat');
+            if (unitLayanan === '/ Pcs') {
+                judulBerat.innerText = 'Jumlah';
+                inputBerat.min = '1';
+                inputBerat.step = '1';
+                inputBerat.value = jumlahPcs;
+                selectSatuanBerat.classList.add('hidden');
+            } else {
+                judulBerat.innerText = 'Berat';
+                if (idLayanan === 'kiloan') {
+                    satuanBerat = 'kg';
+                    selectSatuanBerat.value = 'kg';
+                    selectSatuanBerat.classList.add('hidden');
+                } else {
+                    selectSatuanBerat.value = satuanBerat;
+                    selectSatuanBerat.classList.remove('hidden');
+                }
+                if (satuanBerat === 'kg') {
+                    inputBerat.min = '0.1';
+                    inputBerat.step = 'any';
+                    inputBerat.value = beratGram / 1000;
+                } else if (satuanBerat === 'ons') {
+                    inputBerat.min = '1';
+                    inputBerat.step = 'any';
+                    inputBerat.value = beratGram / 100;
+                } else {
+                    inputBerat.min = '100';
+                    inputBerat.step = '1';
+                    inputBerat.value = beratGram;
+                }
+            }
+        }
+
+        function hitungSubtotal() {
+            return unitLayanan === '/ Pcs'
+                ? jumlahPcs * hargaSatuan
+                : Math.round(beratGram * hargaSatuan / 1000);
+        }
+
+        function updateDiskonReward(subtotal) {
+            const pesananTersimpan = JSON.parse(localStorage.getItem('cleanzone_orders') || '[]');
+            if (!Array.isArray(pesananTersimpan)) {
+                throw new Error('Data riwayat pesanan tidak valid.');
+            }
+
+            const jumlahRewardTersedia = Math.floor(pesananTersimpan.length / 7);
+            const jumlahRewardTerpakai = pesananTersimpan.filter(pesanan => pesanan.reward_redeemed === true).length;
+            const rewardMilestoneAktif = jumlahRewardTersedia > jumlahRewardTerpakai;
+            const rewardOverrideAktif = localStorage.getItem('cleanzone_reward_override') === 'active'
+                && !pesananTersimpan.some(pesanan => pesanan.reward_override_redeemed === true);
+            const rewardAktif = rewardOverrideAktif || rewardMilestoneAktif;
+            const diskonReward = rewardAktif ? Math.min(5000, subtotal) : 0;
+
+            document.getElementById('label-diskon-reward').innerText = '- ' + formatRupiah(diskonReward);
+            document.getElementById('label-status-reward').innerText = rewardAktif
+                ? 'Reward Rp 5.000 aktif untuk pesanan ini.'
+                : 'Progres Reward: ' + (pesananTersimpan.length % 7) + '/7 pesanan tersimpan';
+
+            return {
+                diskon: diskonReward,
+                overrideAktif: rewardOverrideAktif,
+                milestoneAktif: rewardMilestoneAktif
+            };
+        }
+
+        function getJumlahPesanan() {
+            if (unitLayanan === '/ Pcs') return jumlahPcs + ' Pcs';
+            if (satuanBerat === 'kg') {
+                return (beratGram / 1000).toLocaleString('id-ID', { maximumFractionDigits: 3 }) + ' Kg';
+            }
+            if (satuanBerat === 'ons') return (beratGram / 100).toLocaleString('id-ID', { maximumFractionDigits: 2 }) + ' Ons';
+            return beratGram + ' g';
+        }
+
+        function updateHargaSatuan() {
+            const kecepatan = document.getElementById('select-kecepatan').value;
+            const pengaliKecepatan = kecepatan === '3jam' ? 2 : kecepatan === '6jam' ? 1.5 : 1;
+            hargaSatuan = Math.round(hargaDasar * pengaliKecepatan);
+
+            const hargaTampilan = unitLayanan === '/ Kg' && satuanBerat !== 'kg'
+                ? Math.round(hargaSatuan / 10)
+                : hargaSatuan;
+            const unitTampilan = unitLayanan === '/ Kg' && satuanBerat !== 'kg'
+                ? satuanBerat === 'ons' ? '/ Ons' : '/ 100 g'
+                : unitLayanan;
+            document.getElementById('summary-harga-satuan').innerText = formatRupiah(hargaTampilan) + ' ' + unitTampilan;
         }
 
         function selectService(id, nama, harga, unit) {
@@ -474,8 +605,18 @@ $layananList = [
             }
 
             namaLayanan = nama;
-            hargaSatuan = harga;
+            idLayanan = id;
+            hargaDasar = harga;
             unitLayanan = unit;
+            const selectKecepatan = document.getElementById('select-kecepatan');
+            const opsiReguler = Array.from(selectKecepatan.options).find(option => option.value === '24jam');
+            const layananKilat = id === 'kilat';
+            opsiReguler.hidden = layananKilat;
+            opsiReguler.disabled = layananKilat;
+            if (layananKilat && selectKecepatan.value === '24jam') {
+                selectKecepatan.value = '6jam';
+            }
+            updateLabelBerat();
 
             // Update Icon di Ringkasan Pesanan
             const summaryIcon = document.getElementById('summary-icon');
@@ -483,10 +624,6 @@ $layananList = [
                 summaryIcon.className = "w-10 h-10 rounded-xl bg-gradient-to-br " + serviceIcons[id].gradient + " flex items-center justify-center shrink-0 text-white shadow-sm " + serviceIcons[id].glow;
                 summaryIcon.innerHTML = serviceIcons[id].svg;
             }
-
-            const kecepatan = document.getElementById('select-kecepatan').options[document.getElementById('select-kecepatan').selectedIndex].text;
-            document.getElementById('summary-nama-layanan').innerText = nama + ' ' + kecepatan;
-            document.getElementById('summary-harga-satuan').innerText = formatRupiah(hargaSatuan) + ' ' + unitLayanan;
 
             updateRingkasan();
         }
@@ -520,9 +657,12 @@ $layananList = [
         function updateRingkasan() {
             const kecepatan = document.getElementById('select-kecepatan').options[document.getElementById('select-kecepatan').selectedIndex].text;
             document.getElementById('summary-nama-layanan').innerText = namaLayanan + ' ' + kecepatan;
+            updateHargaSatuan();
 
-            const subtotal = berat * hargaSatuan;
-            const total = Math.max(0, subtotal + biayaAntar + biayaLayanan - diskonKupon);
+            const subtotal = hitungSubtotal();
+            const reward = updateDiskonReward(subtotal);
+            const ongkir = updateBiayaAntar();
+            const total = Math.max(0, subtotal + ongkir - diskonKupon - reward.diskon);
 
             document.getElementById('label-subtotal').innerText = formatRupiah(subtotal);
             document.getElementById('label-total').innerText = formatRupiah(total);
@@ -530,6 +670,18 @@ $layananList = [
 
         function formatRupiah(angka) {
             return 'Rp ' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+
+        function updateBiayaAntar() {
+            const alamat = document.getElementById('input-alamat').value;
+            const diDalamKampus = alamat.toLowerCase().includes('kampus');
+            biayaAntar = diDalamKampus ? biayaAntarKampus : biayaAntarLuarKampus;
+
+            document.getElementById('label-area-antar').innerText = diDalamKampus
+                ? 'Biaya Pengantaran (Dalam Kampus)'
+                : 'Biaya Pengantaran (Luar Kampus)';
+            document.getElementById('label-biaya-antar').innerText = formatRupiah(biayaAntar);
+            return biayaAntar;
         }
 
         function buatQrDummy() {
@@ -557,17 +709,20 @@ $layananList = [
         }
 
         function konfirmasiPesanan() {
-            const subtotal = berat * hargaSatuan;
+            const subtotal = hitungSubtotal();
             const alamat = document.getElementById('input-alamat').value.trim();
             if (!alamat) {
                 alert('Alamat penjemputan wajib diisi.');
                 document.getElementById('input-alamat').focus();
                 return;
             }
-            const total = Math.max(0, subtotal + biayaAntar + biayaLayanan - diskonKupon);
+            const reward = updateDiskonReward(subtotal);
+            const diskonReward = reward.diskon;
+            const ongkir = updateBiayaAntar();
+            const total = Math.max(0, subtotal + ongkir - diskonKupon - diskonReward);
 
             document.getElementById('modal-layanan').innerText = document.getElementById('summary-nama-layanan').innerText;
-            document.getElementById('modal-berat').innerText = berat + ' Kg';
+            document.getElementById('modal-berat').innerText = getJumlahPesanan();
             document.getElementById('modal-total').innerText = formatRupiah(total);
             document.getElementById('modal-metode').innerText = metodeBayar === 'cod' ? 'Bayar di Tempat (COD)' : 'QRIS / E-Wallet';
             const areaQris = document.getElementById('modal-qris');
@@ -582,13 +737,16 @@ $layananList = [
                 id: '#' + Math.random().toString(36).substring(2, 10).toUpperCase(),
                 layanan: document.getElementById('summary-nama-layanan').innerText,
                 kategori: namaLayanan,
-                berat: unitLayanan === '/ Pcs' ? berat + ' Pcs' : berat + ' Kg',
+                berat: getJumlahPesanan(),
                 tanggal_pesan: new Date().toLocaleString('id-ID'),
                 estimasi_selesai: 'Menunggu penjemputan kurir',
                 outlet: 'CleanZone Express Hub Kampus',
                 total: formatRupiah(total),
                 subtotal: formatRupiah(subtotal),
-                ongkir: formatRupiah(biayaAntar),
+                diskon_reward: formatRupiah(diskonReward),
+                reward_redeemed: reward.milestoneAktif && diskonReward > 0,
+                reward_override_redeemed: reward.overrideAktif && diskonReward > 0,
+                ongkir: formatRupiah(ongkir),
                 status_badge: 'Menunggu Kurir',
                 kurir_status: 'Mencari Kurir Shuttle Terdekat...',
                 progress_step: 1,
@@ -601,6 +759,9 @@ $layananList = [
             const pesananTersimpan = JSON.parse(localStorage.getItem('cleanzone_orders') || '[]');
             pesananTersimpan.unshift(pesanan);
             localStorage.setItem('cleanzone_orders', JSON.stringify(pesananTersimpan));
+            if (reward.overrideAktif && diskonReward > 0) {
+                localStorage.setItem('cleanzone_reward_override', 'used');
+            }
 
             const modal = document.getElementById('modal-pesanan');
             modal.classList.remove('hidden');
@@ -618,7 +779,7 @@ $layananList = [
         if (layananAwal && document.getElementById('card-' + layananAwal)) {
             const dataLayanan = {
                 kiloan: ['Cuci Kiloan', 6000, '/ Kg'],
-                satuan: ['Cuci Satuan', 15000, '/ Pcs'],
+                satuan: ['Cuci Satuan', 10000, '/ Pcs'],
                 kilat: ['Cuci Kilat', 30000, '/ Kg'],
                 setrika: ['Cuci Setrika', 10000, '/ Kg']
             };
@@ -627,11 +788,17 @@ $layananList = [
         }
 
         if (params.get('kupon') === 'KILAT50' || localStorage.getItem('cleanzone_coupon') === 'KILAT50') {
-            diskonKupon = Math.min(15000, berat * hargaSatuan * 0.5);
+            diskonKupon = Math.min(15000, hitungSubtotal() * 0.5);
             localStorage.removeItem('cleanzone_coupon');
         }
 
+        if (localStorage.getItem('cleanzone_reward_override_granted') !== 'true') {
+            localStorage.setItem('cleanzone_reward_override', 'active');
+            localStorage.setItem('cleanzone_reward_override_granted', 'true');
+        }
+
         // Jalankan kalkulasi inisial saat pertama dibuka
+        updateLabelBerat();
         updateRingkasan();
     </script>
     <script src="avatar.js"></script>

@@ -16,9 +16,36 @@ function sinkronkanAvatarSidebar() {
     });
 }
 
-document.addEventListener('DOMContentLoaded', sinkronkanAvatarSidebar);
+function sinkronkanNamaProfil(nama) {
+    if (typeof nama !== 'string') {
+        const profil = JSON.parse(localStorage.getItem('cleanzone_profile') || 'null');
+        nama = profil && typeof profil.nama === 'string' ? profil.nama : '';
+    }
+
+    nama = nama.trim();
+    if (!nama) return;
+
+    document.querySelectorAll('.sidebar-user-name, .profile-display-name').forEach(element => {
+        element.textContent = nama;
+    });
+}
+
+function sinkronkanDataProfil() {
+    sinkronkanAvatarSidebar();
+    sinkronkanNamaProfil();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', sinkronkanDataProfil);
+} else {
+    sinkronkanDataProfil();
+}
+
 window.addEventListener('storage', event => {
     if (event.key === 'cleanzone_avatar') {
         sinkronkanAvatarSidebar();
+    }
+    if (event.key === 'cleanzone_profile') {
+        sinkronkanNamaProfil();
     }
 });

@@ -162,7 +162,7 @@ $daftarLayanan = [
                         U
                     </div>
                     <div>
-                        <p class="text-xs font-bold text-slate-700 uppercase">USER</p>
+                        <p class="sidebar-user-name text-xs font-bold text-slate-700">USER</p>
                         <p class="text-[11px] text-slate-400">Mahasiswa Aktif</p>
                     </div>
                 </div>

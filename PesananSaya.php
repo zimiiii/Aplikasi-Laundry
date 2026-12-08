@@ -140,6 +140,19 @@ $pesananSelesaiList = [
         </svg>'
     ]
 ];
+
+foreach ($pesananAktifList as &$pesanan) {
+    $pesanan['status_badge'] = 'Selesai';
+    $pesanan['badge_class'] = 'bg-emerald-50 text-emerald-600 border border-emerald-200/70';
+    $pesanan['kurir_status'] = 'Pesanan telah selesai dan diterima.';
+    $pesanan['progress_step'] = 4;
+    $pesanan['step_name'] = 'Selesai';
+    $pesanan['estimasi_selesai'] = 'Selesai';
+}
+unset($pesanan);
+
+$pesananSelesaiList = array_merge($pesananAktifList, $pesananSelesaiList);
+$pesananAktifList = [];
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -212,7 +225,7 @@ $pesananSelesaiList = [
                         U
                     </div>
                     <div>
-                        <p class="text-xs font-bold text-slate-700 uppercase">USER</p>
+                        <p class="sidebar-user-name text-xs font-bold text-slate-700">USER</p>
                         <p class="text-[11px] text-slate-400">Mahasiswa Aktif</p>
                     </div>
                 </div>
@@ -235,20 +248,20 @@ $pesananSelesaiList = [
                     <!-- Tabs: Dalam Proses & Selesai -->
                     <div class="flex items-center gap-8 border-b border-slate-200 mt-4 text-sm font-semibold">
                         <button type="button" onclick="gantiTab('aktif')" id="tab-aktif" 
-                                class="pb-3 border-b-2 border-[#0284C7] text-[#0284C7] font-bold transition">
+                                class="pb-3 border-b-2 border-transparent text-slate-400 hover:text-slate-600 font-medium transition">
                             Dalam Proses
                         </button>
                         <button type="button" onclick="gantiTab('selesai')" id="tab-selesai" 
-                                class="pb-3 border-b-2 border-transparent text-slate-400 hover:text-slate-600 font-medium transition">
+                                class="pb-3 border-b-2 border-[#0284C7] text-[#0284C7] font-bold transition">
                             Selesai
                         </button>
                     </div>
                 </div>
 
                 <!-- Bagian Daftar Pesanan Aktif -->
-                <div id="section-aktif" class="space-y-4">
+                <div id="section-aktif" class="space-y-4 hidden">
                     <h2 class="text-xs font-bold text-slate-600 uppercase tracking-wider">Daftar Pesanan (Pesanan Aktif)</h2>
-                    <div id="pesanan-baru-container" class="space-y-4"></div>
+                    <p class="text-sm text-slate-400">Tidak ada pesanan dalam proses.</p>
 
                     <?php foreach($pesananAktifList as $index => $item): ?>
                     <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 space-y-4">
@@ -317,8 +330,9 @@ $pesananSelesaiList = [
                 </div>
 
                 <!-- Bagian Riwayat Pesanan Selesai (Hidden Default) -->
-                <div id="section-selesai" class="space-y-4 hidden">
+                <div id="section-selesai" class="space-y-4">
                     <h2 class="text-xs font-bold text-slate-600 uppercase tracking-wider">Riwayat Pesanan (Selesai)</h2>
+                    <div id="pesanan-baru-container" class="space-y-4"></div>
 
                     <?php foreach($pesananSelesaiList as $index => $item): ?>
                     <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all duration-200 space-y-4">
@@ -480,18 +494,31 @@ $pesananSelesaiList = [
         const dataAktif = <?php echo json_encode($pesananAktifList); ?>;
         const dataSelesai = <?php echo json_encode($pesananSelesaiList); ?>;
         let pesananTerpilih = null;
-        let tipePesananTerpilih = 'aktif';
+        let tipePesananTerpilih = 'selesai';
 
         const pesananBaru = JSON.parse(localStorage.getItem('cleanzone_orders') || '[]');
-        pesananBaru.slice().reverse().forEach((data) => {
-            data.badge_class = 'bg-amber-50 text-amber-600 border border-amber-200/70';
-            data.gradient = 'from-amber-400 to-orange-500';
-            data.glow = 'shadow-orange-500/25';
+        if (!Array.isArray(pesananBaru)) {
+            throw new Error('Data riwayat pesanan tidak valid.');
+        }
+        pesananBaru.forEach((data) => {
+            data.status_badge = 'Selesai';
+            data.badge_class = 'bg-emerald-50 text-emerald-600 border border-emerald-200/70';
+            data.gradient = 'from-emerald-400 to-teal-500';
+            data.glow = 'shadow-emerald-500/25';
             data.harga_satuan = data.subtotal;
-            data.estimasi_selesai = data.estimasi_selesai;
+            data.estimasi_selesai = 'Selesai';
             data.biaya_layanan = 'Rp 2.000';
-            dataAktif.unshift(data);
+            data.kurir_status = 'Pesanan telah selesai dan diterima.';
+            data.progress_step = 4;
+            data.step_name = 'Selesai';
+            dataSelesai.unshift(data);
         });
+        localStorage.setItem('cleanzone_orders', JSON.stringify(pesananBaru));
+
+        if (localStorage.getItem('cleanzone_reward_override_granted') !== 'true') {
+            localStorage.setItem('cleanzone_reward_override', 'active');
+            localStorage.setItem('cleanzone_reward_override_granted', 'true');
+        }
 
         function renderPesananBaru() {
             const container = document.getElementById('pesanan-baru-container');
@@ -499,18 +526,18 @@ $pesananSelesaiList = [
             container.innerHTML = '';
             pesananBaru.forEach((data, index) => {
                 const kartu = document.createElement('div');
-                kartu.className = 'bg-white p-5 rounded-2xl border border-sky-200 shadow-sm space-y-4';
-                const detailIndex = dataAktif.findIndex(item => item.id === data.id);
+                kartu.className = 'bg-white p-5 rounded-2xl border border-emerald-200 shadow-sm space-y-4';
+                const detailIndex = dataSelesai.findIndex(item => item.id === data.id);
                 kartu.innerHTML = `
                     <div class="flex items-start justify-between gap-2">
                         <div><h3 class="font-bold text-slate-900 text-base">${data.layanan}</h3>
                         <p class="text-[11px] text-slate-400 mt-1">Kode/ID Pesanan: <span class="font-semibold text-slate-700">${data.id}</span></p>
                         <p class="text-[11px] text-slate-400">Pemesanan: ${data.tanggal_pesan}</p></div>
-                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-600">${data.status_badge}</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600">${data.status_badge}</span>
                     </div>
                     <div class="flex items-center justify-between pt-3 border-t border-slate-100">
                         <div><p class="text-[10px] text-slate-400 uppercase">Total Pembayaran</p><p class="text-lg font-extrabold text-slate-900">${data.total}</p></div>
-                        <button type="button" class="px-5 py-2 bg-[#38BDF8] text-white font-bold text-xs rounded-xl" onclick="muatDetailPesanan(${detailIndex}, 'aktif')">Lacak & Detail</button>
+                        <button type="button" class="px-5 py-2 bg-[#38BDF8] text-white font-bold text-xs rounded-xl" onclick="muatDetailPesanan(${detailIndex}, 'selesai')">Lihat Detail</button>
                     </div>`;
                 container.appendChild(kartu);
             });
@@ -528,7 +555,7 @@ $pesananSelesaiList = [
                 tabSelesai.className = "pb-3 border-b-2 border-transparent text-slate-400 hover:text-slate-600 font-medium transition";
                 sectionAktif.classList.remove('hidden');
                 sectionSelesai.classList.add('hidden');
-                muatDetailPesanan(0, 'aktif');
+                muatDetailPesanan(0, 'selesai');
             } else {
                 tabSelesai.className = "pb-3 border-b-2 border-[#0284C7] text-[#0284C7] font-bold transition";
                 tabAktif.className = "pb-3 border-b-2 border-transparent text-slate-400 hover:text-slate-600 font-medium transition";

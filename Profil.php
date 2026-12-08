@@ -1,7 +1,6 @@
 <?php
 // Data dinamis profil pengguna CleanZone
 $namaLengkap = "Mahasiswa CleanZone";
-$username = "USER";
 $role = "Mahasiswa Aktif";
 $telepon = "0812 3337 539";
 $email = "mahasiswa@kampus.ac.id";
@@ -86,7 +85,7 @@ $statistik = [
                         U
                     </div>
                     <div>
-                        <p class="text-xs font-bold text-slate-700 uppercase"><?php echo $username; ?></p>
+                        <p class="sidebar-user-name text-xs font-bold text-slate-700"><?php echo $namaLengkap; ?></p>
                         <p class="text-[11px] text-slate-400"><?php echo $role; ?></p>
                     </div>
                 </div>
@@ -117,21 +116,14 @@ $statistik = [
                 <!-- KOLOM KIRI (KARTU EDIT DATA PRIBADI) - 7 Kolom -->
                 <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-slate-100 shadow-sm flex flex-col justify-between">
                     
-                    <!-- Avatar Pengguna dengan Tombol Edit & Kamera -->
+                    <!-- Avatar Pengguna dengan Tombol Kamera -->
                     <div class="flex flex-col items-center mb-6">
                         <div class="relative">
                             <!-- Lingkaran Avatar Utama -->
                             <div id="avatar-preview" class="w-24 h-24 rounded-full bg-slate-200 flex items-center justify-center text-slate-500 shadow-inner overflow-hidden">
                                 <svg class="w-14 h-14 text-slate-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
                             </div>
-                            <input type="file" id="input-foto" accept="image/*" class="hidden">
                             <input type="file" id="input-foto-kamera" accept="image/*" capture="user" class="hidden">
-
-                            <!-- Tombol Edit Pensil (Kanan Atas) -->
-                            <button type="button" onclick="gantiAvatar()" title="Edit Profil" 
-                                    class="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-[#38BDF8] hover:bg-[#0284C7] text-white flex items-center justify-center shadow-md transition-all duration-200 hover:scale-105">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
-                            </button>
 
                             <!-- Tombol Kamera Foto (Kanan Bawah) -->
                             <button type="button" onclick="gantiFoto()" title="Upload Foto" 
@@ -140,7 +132,7 @@ $statistik = [
                             </button>
                         </div>
 
-                        <h2 class="text-base font-bold text-slate-900 mt-3 uppercase tracking-wider"><?php echo $username; ?></h2>
+                        <h2 class="profile-display-name text-base font-bold text-slate-900 mt-3 tracking-wider"><?php echo $namaLengkap; ?></h2>
                         <span class="text-xs text-slate-400 font-medium"><?php echo $role; ?></span>
                     </div>
 
@@ -154,7 +146,7 @@ $statistik = [
                             </div>
                             <div class="flex-1">
                                 <label class="block text-xs font-bold text-slate-800">Nama Lengkap</label>
-                                <input type="text" id="input-nama" value="<?php echo $namaLengkap; ?>" placeholder="(Nama Lengkap)" 
+                                <input type="text" id="input-nama" value="<?php echo $namaLengkap; ?>" oninput="perbaruiTampilanNama(this.value)" placeholder="(Nama Lengkap)"
                                        class="w-full text-xs text-slate-600 bg-transparent focus:outline-none focus:text-slate-900 font-medium mt-0.5">
                             </div>
                         </div>
@@ -317,9 +309,15 @@ $statistik = [
 
     <!-- Script Interaktif untuk Profil -->
     <script>
+        function perbaruiTampilanNama(nama) {
+            document.querySelectorAll('.sidebar-user-name, .profile-display-name').forEach(element => {
+                element.textContent = nama;
+            });
+        }
+
         function simpanProfil(e) {
             e.preventDefault();
-            const nama = document.getElementById('input-nama').value;
+            const nama = document.getElementById('input-nama').value.trim();
             const data = {
                 nama: nama,
                 telepon: document.getElementById('input-telepon').value,
@@ -331,11 +329,8 @@ $statistik = [
                 return;
             }
             localStorage.setItem('cleanzone_profile', JSON.stringify(data));
+            perbaruiTampilanNama(nama);
             alert('Sukses! Perubahan profil untuk "' + nama + '" berhasil disimpan.');
-        }
-
-        function gantiAvatar() {
-            document.getElementById('input-foto').click();
         }
 
         function gantiFoto() {
@@ -380,12 +375,12 @@ $statistik = [
             reader.readAsDataURL(file);
         }
 
-        document.getElementById('input-foto').addEventListener('change', e => tampilkanFoto(e.target.files[0]));
         document.getElementById('input-foto-kamera').addEventListener('change', e => tampilkanFoto(e.target.files[0]));
 
         const profilTersimpan = JSON.parse(localStorage.getItem('cleanzone_profile') || 'null');
         if (profilTersimpan) {
             document.getElementById('input-nama').value = profilTersimpan.nama;
+            perbaruiTampilanNama(profilTersimpan.nama);
             document.getElementById('input-telepon').value = profilTersimpan.telepon;
             document.getElementById('input-email').value = profilTersimpan.email;
             document.getElementById('input-alamat').value = profilTersimpan.alamat;
